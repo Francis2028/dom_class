@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header">
+            <h1>freeCodeCamp Survey Form</h1>
+            <p class="header-btm">Thank you for taking the time to help us improve the platform</p>
+        </div>
+        <form class="form-survey">
+            <div>
+            <label for="name" id="name-label" class="name-label">Name</label>
+            </div>
+            <div>
+            <input type="text" id="name" placeholder="Name" required>
+            </div>
+            <div>
+            <label for="email" id="email-label" class="email-label">Email</label>
+            </div>
+            <div>
+            <input type="email" id="email" placeholder="Email" required>
+            </div>
+            <div>
+            <label for="age" id="number-label" class="number-label">Age (optional)</label>
+            </div>
+            <div>
+            <input type="number" id="age" palceholder="Age" min="10" max="99">
+            </div>
+            <div>
+            <label for="dropdown" id="dropdown-label" class="dropdown-label">Which option best describes your current role?</label>
+            </div>
+            <select id="dropdown" class="dropdown">
+                <div>
+                <option disabled selected value>Select current role</option>
+                </div>
+                <div>
+                <option value="student">Student</option>
+                </div>
+                <div>
+                <option value="full time job">Full Time Job</option>
+                </div>
+                <div>
+                <option value="full time learner">Full Time Learner</option>
+                </div>
+                <div>
+                <option value="prefer not to say">Prefer not to say</option>
+                </div>
+                <div>
+                <option value="other">Other</option>
+                </div>
+            </select>
+            <div class="radio-group">
+                <div>
+                    <legend>Would you recommend freeCodeCamp to a friend?</legend>
+                    <label><input type="radio" name="user-recommend" value="definitely" checked>Definitely</label>
+                </div>
+                <div>
+                    <label><input type="radio" name="user-recommend" value="maybe">Maybe</label>
+                </div>
+                <div>
+                <label><input type="radio" name="user-recommend" value="not sure">Not sure</label>
+                </div>
+                </fieldset>
+                <div>
+                <label for="improvement" class="improvement-label">What is your favorite feature of freeCodeCamp?</label>
+                </div>
+                
+                <select id="improvement" class="improvement">
+                    <div>
+                    <option disabled selected value>Select an option</option>
+                    </div>
+                    <div>
+                    <option value="challenges">Challenges</option>
+                    </div>
+                    <div>
+                    <option value="projects">Projects</option>
+                    </div>
+                    <div>
+                    <option value="community">Community</option>
+                    </div>
+                    <div>
+                    <option value="open source">Open Source</option>
+                    </div>
+                </select>
+                <div class="checkbox-group">
+                <div>
+                <legend>What is your favorite feature of freeCodeCamp?</legend>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="front-end-projects" checked>Front-end Projects</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="back-end-projects">Back-end Projects</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="data-visualization">Data Visualization</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="challenges">Challenges</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="open-source-community">Open Source Community</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="gitter-help-roooms">Gitter help rooms</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="videos">Videos</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="city-meetups">City Meetups</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="wiki">Wiki</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="forum">Forum</label>
+                </div>
+                <div>
+                <label><input type="checkbox" name="prefer" value="additional-courses">Additional Courses</label>
+                </div>
+            </div>
+                <div>
+                <label for="comments" class="comments-label">Any comment or suggestions?</label>
+                </div>
+                <textarea id="comments" class="comments" placeholder="Enter your comments here..."></textarea>
+                <div>
+                <button id="submit" class="submit">Submit</button>
+                </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventlistener("DOMContentLoaded", function() {
+            const nameInput = document.getElementById("name");
+            const emailInput = document.getElementById("email");
+            const ageInput = document.getElementById("age");
+            const submitButton = document.getElementById("submit");
+
+            submitButton.addEventListener("click", function(event) {
+                // Prevent the default form submission
+                event.preventDefault();
+
+                // Validate name
+                if (nameInput.value.trim() === "") {
+                    alert("Please enter your name.");
+                    nameInput.focus();
+                    return;
+                }
+
+                // Validate email
+                const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+                if (!emailInput.value.match(emailPattern)) {
+                    alert("Please enter a valid email address.");
+                    emailInput.focus();
+                    return;
+                }
+
+                // Validate age (if provided)
+                if (ageInput.value) {
+                    const age = parseInt(ageInput.value, 10);
+                    if (isNaN(age) || age < 10 || age > 99) {
+                        alert("Please enter a valid age between 10 and 99.");
+                        ageInput.focus();
+                        return;
+                    }
+                }
+
+                // If all validations pass, you can submit the form or perform further actions
+                alert("Form submitted successfully!");
+                // Optionally, you can reset the form here
+                // document.querySelector(".form-survey").reset();
+            });
+        });
+    </script>
+</body>
